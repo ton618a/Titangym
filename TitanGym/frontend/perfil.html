@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es" class="h-full bg-neutral-950">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              titan: {
+                red: '#dc2626',
+                darkred: '#991b1b',
+                dark: '#0a0a0a',
+                card: '#171717',
+                border: '#262626',
+                input: '#262626',
+                silver: '#e5e5e5'
+              }
+            },
+            animation: {
+              'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            }
+          }
+        }
+      }
+    </script>
+    <title>TitanGym - Mi perfil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./public/styles/main.css">
+  </head>
+  <body class="bg-neutral-950 min-h-screen text-neutral-200 relative">
+    
+    <!-- Background -->
+    <div class="fixed inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-red-900/10 via-neutral-950 to-neutral-950 z-0 pointer-events-none"></div>
+    <div class="fixed inset-0 bg-grid-pattern opacity-[0.03] z-0 pointer-events-none"></div>
+
+    <!-- Navbar -->
+    <nav class="bg-neutral-900/80 backdrop-blur-md border-b border-titan-border sticky top-0 z-50 transition-all duration-300 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3 md:gap-4 group cursor-default">
+            <div class="relative">
+              <div class="absolute inset-0 bg-red-600/30 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <img src="/TitanGym/frontend/public/images/logo.png" alt="TitanGym" class="h-8 md:h-10 w-auto relative transform group-hover:scale-110 transition-transform duration-300">
+            </div>
+            <div>
+                <h1 class="text-lg md:text-xl font-black text-white tracking-wide uppercase italic">TitanGym</h1>
+                <p class="text-[8px] md:text-[10px] text-titan-red font-bold tracking-[0.2em] uppercase">Acceso para miembros</p>
+            </div>
+        </div>
+        <button id="btnSalir" class="group flex items-center gap-2 px-3 md:px-4 py-2 rounded-lg border border-titan-border hover:border-red-600 bg-neutral-900 hover:bg-red-900/10 text-xs md:text-sm transition-all duration-300 relative overflow-hidden">
+          <span class="text-neutral-400 group-hover:text-red-500 font-medium z-10 relative hidden md:inline">Cerrar Sesión</span>
+          <span class="text-neutral-400 group-hover:text-red-500 font-medium z-10 relative md:hidden">Salir</span>
+          <i class="fa-solid fa-sign-out-alt text-neutral-500 group-hover:text-red-500 z-10 relative"></i>
+        </button>
+      </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-10 space-y-6 md:space-y-8 relative z-10">
+      
+      <!-- Toast Container -->
+      <div id="toastContainer" class="fixed top-20 right-4 md:top-24 md:right-6 z-50 flex flex-col gap-2 pointer-events-none w-full max-w-xs md:max-w-sm"></div>
+
+      <!-- Welcome Section -->
+      <div class="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 border-b border-titan-border pb-6 md:pb-8">
+        <div>
+          <h2 class="text-2xl md:text-4xl font-black text-white tracking-tight uppercase">Bienvenido, <span id="socioNombreDisplay" class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-red-700 animate-pulse">Guerrero</span></h2>
+          <p class="text-neutral-400 mt-1 md:mt-2 text-sm md:text-lg font-light">Tu legado se construye hoy.</p>
+        </div>
+        <div class="bg-titan-card border border-titan-border px-4 md:px-5 py-2 rounded-full flex items-center gap-3 shadow-lg self-start md:self-auto group hover:border-red-600 transition-colors duration-300">
+            <div class="w-2 md:w-2.5 h-2 md:h-2.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_10px_#22c55e]"></div>
+            <span class="text-[10px] md:text-xs font-bold text-neutral-300 group-hover:text-white transition-colors uppercase tracking-widest">Plataforma activa</span>
+        </div>
+      </div>
+
+      <!-- Grid Layout -->
+      <section class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Datos Personales -->
+        <div class="bg-titan-card border border-titan-border rounded-2xl p-6 shadow-2xl relative overflow-hidden group hover:border-neutral-700 transition-colors duration-500">
+          <div class="absolute -top-10 -right-10 w-40 h-40 bg-red-600/5 rounded-full blur-3xl group-hover:bg-red-600/10 transition-colors"></div>
+          <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity duration-500 transform group-hover:scale-110">
+            <i class="fa-solid fa-user text-white text-8xl"></i>
+          </div>
+          
+          <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-3 relative z-10">
+            <span class="w-1.5 h-6 bg-red-600 rounded-full shadow-[0_0_10px_#dc2626]"></span>
+            Datos Personales
+          </h3>
+          
+          <dl class="space-y-5 relative z-10">
+            <div class="group/item">
+                <dt class="text-[10px] text-neutral-500 uppercase font-bold tracking-wider mb-1">Nombre Completo</dt>
+                <dd id="socioNombre" class="text-white font-medium text-lg border-b border-transparent group-hover/item:border-red-900/50 transition-colors inline-block pb-0.5 skeleton-text min-w-[150px] min-h-[28px] rounded"></dd>
+            </div>
+            <div class="grid grid-cols-1 gap-5">
+                <div class="group/item">
+                    <dt class="text-[10px] text-neutral-500 uppercase font-bold tracking-wider mb-1">Teléfono</dt>
+                    <dd id="socioTelefono" class="text-neutral-300 font-mono text-sm group-hover/item:text-white transition-colors skeleton-text min-w-[100px] min-h-[20px] rounded"></dd>
+                </div>
+                <div class="group/item">
+                    <dt class="text-[10px] text-neutral-500 uppercase font-bold tracking-wider mb-1">Email</dt>
+                    <dd id="socioEmail" class="text-neutral-300 text-sm truncate group-hover/item:text-white transition-colors skeleton-text min-w-[180px] min-h-[20px] rounded"></dd>
+                </div>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Membresía -->
+        <div class="bg-titan-card border border-titan-border rounded-2xl p-6 shadow-2xl relative overflow-hidden group hover:border-neutral-700 transition-colors duration-500">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-blue-600/5 rounded-full blur-3xl group-hover:bg-blue-600/10 transition-colors"></div>
+            <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity duration-500 transform group-hover:scale-110">
+                <i class="fa-solid fa-id-card text-white text-8xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-6 flex items-center gap-3 relative z-10">
+                <span class="w-1.5 h-6 bg-red-600 rounded-full shadow-[0_0_10px_#dc2626]"></span>
+                Estado Membresía
+            </h3>
+            
+            <div class="flex flex-col items-start justify-center py-4 relative z-10 h-full pb-8">
+                <div id="membresiaBadge" class="px-6 py-2 rounded-full text-sm font-black uppercase tracking-widest mb-8 border bg-neutral-800 text-neutral-500 border-neutral-700 skeleton-badge min-w-[120px] min-h-[32px]">
+                    
+                </div>
+                <div class="w-full space-y-4">
+                    <div class="flex justify-between items-end border-b border-titan-border pb-2 group/row hover:border-red-900/30 transition-colors">
+                        <span class="text-neutral-500 text-xs font-bold uppercase tracking-wider">Tipo</span>
+                        <span id="membresiaTipo" class="text-white font-bold text-lg uppercase skeleton-text min-w-[80px] min-h-[24px] rounded"></span>
+                    </div>
+                    <div class="flex justify-between items-end border-b border-titan-border pb-2 group/row hover:border-red-900/30 transition-colors">
+                        <span class="text-neutral-500 text-xs font-bold uppercase tracking-wider">Vence</span>
+                        <span id="membresiaVence" class="text-white font-mono skeleton-text min-w-[100px] min-h-[24px] rounded"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inscribirse (Acción Rápida) -->
+        <div class="bg-gradient-to-br from-neutral-900 to-neutral-950 border border-titan-border rounded-2xl p-6 shadow-2xl relative overflow-hidden flex flex-col">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-red-900/20 via-transparent to-transparent opacity-50 pointer-events-none"></div>
+            
+            <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-3 relative z-10">
+                <span class="w-1.5 h-6 bg-red-600 rounded-full shadow-[0_0_10px_#dc2626]"></span>
+                Nueva Inscripción
+            </h3>
+            <p class="text-xs text-neutral-400 mb-8 font-light tracking-wide relative z-10">Reserva tu lugar en la arena. Solo miembros activos.</p>
+            
+            <div class="space-y-6 relative z-10 mt-auto">
+                <div class="relative group/select">
+                    <select id="selectHorario" class="w-full bg-titan-input text-white rounded-lg border border-titan-border px-4 py-4 appearance-none focus:outline-none focus:border-red-600 transition-colors text-sm shadow-inner group-hover/select:border-neutral-600 cursor-pointer">
+                        <option>Cargando horarios...</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-neutral-400 group-hover/select:text-white transition-colors">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <button id="btnInscribir" class="group w-full bg-red-700 hover:bg-red-600 text-white font-bold py-4 rounded-lg shadow-[0_4px_15px_rgba(220,38,38,0.3)] hover:shadow-[0_4px_20px_rgba(220,38,38,0.5)] transform hover:-translate-y-0.5 transition-all duration-200 uppercase tracking-widest text-xs flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
+                    <span>Inscribirme Ahora</span>
+                    <i class="fa-solid fa-bolt transform group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+
+      </section>
+
+      <!-- Horarios Inscritos (Full Width) -->
+      <section class="bg-titan-card border border-titan-border rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+        <div class="absolute inset-0 bg-grid-pattern opacity-[0.05] pointer-events-none"></div>
+        <h3 class="text-xl font-bold text-white mb-8 flex items-center gap-3 relative z-10">
+            <span class="w-1.5 h-6 bg-red-600 rounded-full shadow-[0_0_10px_#dc2626]"></span>
+            Mis Entrenamientos
+        </h3>
+        
+        <ul id="listaInscritos" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 relative z-10">
+            <!-- Skeleton Items -->
+            <li class="h-24 bg-neutral-900/50 rounded-xl animate-pulse"></li>
+            <li class="h-24 bg-neutral-900/50 rounded-xl animate-pulse"></li>
+            <li class="h-24 bg-neutral-900/50 rounded-xl animate-pulse"></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-titan-border mt-8 md:mt-12 py-8 md:py-10 bg-black relative z-10">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 text-center">
+            <div class="flex justify-center mb-4">
+               <img src="/TitanGym/frontend/public/images/logo.png" alt="TitanGym" class="h-6 md:h-8 w-auto opacity-50 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+            </div>
+            <p class="text-neutral-600 text-[8px] md:text-[10px] uppercase tracking-[0.2em] font-bold">&copy; 2026 TitanGym. No pain, no gain.</p>
+        </div>
+    </footer>
+
+    <script src="/TitanGym/frontend/public/scripts/perfil.js"></script>
+  </body>
+</html>

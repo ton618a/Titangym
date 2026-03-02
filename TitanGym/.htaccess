@@ -1,0 +1,16 @@
+Options -Indexes
+
+DirectoryIndex frontend/iniciar-sesion.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^$ frontend/iniciar-sesion.html [L]
+RewriteRule ^iniciar-sesion/?$ frontend/iniciar-sesion.html [L]
+RewriteRule ^perfil/?$ frontend/perfil.html [L]
+</IfModule>
+
